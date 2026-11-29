@@ -1,0 +1,6 @@
+{
+  "name": "School Life: 2D RPG",
+  "description": "A retro pixel-art school life RPG following a student from Grade 1 to 10 through classroom antics, chalk throws, stealth missions, exams, and rival battles.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

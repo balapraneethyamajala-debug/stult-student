@@ -1,0 +1,225 @@
+import { SquadMember, BattleOpponent } from '../types/game';
+
+export const INITIAL_SQUAD_MEMBERS: SquadMember[] = [
+  {
+    id: 'ren',
+    name: 'Ren',
+    nickname: 'The Fallen Scholar',
+    role: 'Squad Leader & Strategist',
+    avatar: '🧑‍🎓',
+    hp: 120,
+    maxHp: 120,
+    sp: 100,
+    maxSp: 100,
+    vibeMatched: true, // Ren is always matched
+    vibeQuestion: 'Why do you fight the entire school system?',
+    vibeOptions: [],
+    perk: 'Tactical Command: Boosts entire squad attack by +15%',
+    specialMove: 'Shadow Cross Strike',
+    damage: 35,
+  },
+  {
+    id: 'maya',
+    name: 'Maya',
+    nickname: 'The Compassionate Intel',
+    role: 'Exam Distractor & Medic',
+    avatar: '👧',
+    hp: 95,
+    maxHp: 95,
+    sp: 80,
+    maxSp: 80,
+    vibeMatched: false,
+    vibeQuestion: 'Ren, people say you changed after that accident. Do you still care about justice?',
+    vibeOptions: [
+      {
+        text: '“I don’t care about being praised anymore. I only protect those who stand with me.”',
+        matches: true,
+        response: 'Maya smiles with tears in her eyes: “That’s all I needed to hear. I’ve got your back!”',
+      },
+      {
+        text: '“Everyone is my enemy now, including you.”',
+        matches: false,
+        response: 'Maya looks away sadly: “I hope that’s just the anger talking...”',
+      },
+      {
+        text: '“I just want to get revenge on everyone in this school.”',
+        matches: false,
+        response: 'Maya shakes her head: “Blind revenge will only destroy you, Ren.”',
+      },
+    ],
+    perk: 'Medical Kit: Restores 30 HP to all squad members every 3 rounds & distracts exam invigilators',
+    specialMove: 'Healing Bandage & Smoke Toss',
+    damage: 22,
+  },
+  {
+    id: 'kenji',
+    name: 'Kenji',
+    nickname: 'The Street Brawler',
+    role: 'Frontline Tank & Breaker',
+    avatar: '🥊',
+    hp: 140,
+    maxHp: 140,
+    sp: 70,
+    maxSp: 70,
+    vibeMatched: false,
+    vibeQuestion: 'Takeshi’s crew has 26 goons waiting for us behind Building C. Are we running or standing our ground?',
+    vibeOptions: [
+      {
+        text: '“We don’t run from anyone. We hit them before they know what happened.”',
+        matches: true,
+        response: 'Kenji cracks his knuckles: “Now that’s a real leader! Count my fists in!”',
+      },
+      {
+        text: '“Let’s go beg the principal for help.”',
+        matches: false,
+        response: 'Kenji laughs sarcastically: “Like that ever worked for you before?”',
+      },
+      {
+        text: '“You go first Kenji, I’ll watch from the back.”',
+        matches: false,
+        response: 'Kenji frowns: “I don’t take orders from cowards.”',
+      },
+    ],
+    perk: 'Iron Will: Takes 35% reduced damage and can shatter opponent shields',
+    specialMove: 'Concrete Sledgehammer Punch',
+    damage: 42,
+  },
+  {
+    id: 'leo',
+    name: 'Leo',
+    nickname: 'The Mischief Hacker',
+    role: 'Prankster & Saboteur',
+    avatar: '🧢',
+    hp: 90,
+    maxHp: 90,
+    sp: 110,
+    maxSp: 110,
+    vibeMatched: false,
+    vibeQuestion: 'If we’re taking down the school hierarchy, how are we going to do it?',
+    vibeOptions: [
+      {
+        text: '“Through brains, sabotage, and unexpected chaos where they least expect it.”',
+        matches: true,
+        response: 'Leo smirks and pulls out a bundle of wires: “Music to my ears. Let’s bring the house down!”',
+      },
+      {
+        text: '“We should follow all school rules strictly from now on.”',
+        matches: false,
+        response: 'Leo yawns: “Boring! Count me out if you’re becoming a teacher’s pet.”',
+      },
+      {
+        text: '“Brute force only, no planning.”',
+        matches: false,
+        response: 'Leo sighs: “Against 26 members? That’s suicide, not strategy.”',
+      },
+    ],
+    perk: 'Master Saboteur: Automatically executes fake sickness tricks & confuses exam cameras',
+    specialMove: 'Electric Buzz Wire & Stun Grenade',
+    damage: 28,
+  },
+  {
+    id: 'daiki',
+    name: 'Daiki',
+    nickname: 'The Reformed Titan',
+    role: 'Defensive Shield & Bodyguard',
+    avatar: '🛡️',
+    hp: 160,
+    maxHp: 160,
+    sp: 60,
+    maxSp: 60,
+    vibeMatched: false,
+    vibeQuestion: 'Ren, I used to laugh when the other kids bullied you... Can you ever really trust me?',
+    vibeOptions: [
+      {
+        text: '“Past is past. If you stand with us now against the real tyrants, you’re our brother.”',
+        matches: true,
+        response: 'Daiki bows deeply: “I will put my body on the line to protect this crew!”',
+      },
+      {
+        text: '“I’ll never forgive you. You’re just a pawn to me.”',
+        matches: false,
+        response: 'Daiki lowers his head: “I understand... maybe I don’t belong here.”',
+      },
+      {
+        text: '“Give me all your money first.”',
+        matches: false,
+        response: 'Daiki frowns: “Then you’re no different from Takeshi.”',
+      },
+    ],
+    perk: 'Titan Aegis: Absorbs 50% of damage meant for injured teammates',
+    specialMove: 'Desks Ground Slam',
+    damage: 38,
+  },
+  {
+    id: 'sora',
+    name: 'Sora',
+    nickname: 'The Tuition Prodigy',
+    role: 'Acrobatic Striker & Energy Refill',
+    avatar: '🥋',
+    hp: 105,
+    maxHp: 105,
+    sp: 120,
+    maxSp: 120,
+    vibeMatched: false,
+    vibeQuestion: 'At the evening tuition center, everyone judges you by your messy notes. What do you say to that?',
+    vibeOptions: [
+      {
+        text: '“Flawless calligraphy doesn’t mean a sharp mind. True intellect shows in action.”',
+        matches: true,
+        response: 'Sora twirls her calligraphy brush: “Spot on! Let’s show those pretentious snobs what real knowledge is!”',
+      },
+      {
+        text: '“I guess they’re right, I am a failure.”',
+        matches: false,
+        response: 'Sora sighs: “Don’t let them get in your head, Ren.”',
+      },
+      {
+        text: '“I don’t care about studying anymore.”',
+        matches: false,
+        response: 'Sora crosses her arms: “Then we don’t share the same ambition.”',
+      },
+    ],
+    perk: 'Qi Battery: Restores 25 SP to active fighters each turn & executes bicycle escape drills',
+    specialMove: 'Twin Dragon Gale Kick',
+    damage: 36,
+  },
+];
+
+// The Grand Final 26-Member Rival Gang - Tough opponents that fight back hard!
+export const RIVAL_26_GANG: BattleOpponent[] = [
+  // Wave 1: The Hallway Scouts (1-6)
+  { name: 'Goon Riku', hp: 45, maxHp: 45, attackPower: 18, defense: 4, specialMove: 'Pipe Swing' },
+  { name: 'Goon Kaito', hp: 48, maxHp: 48, attackPower: 20, defense: 5, specialMove: 'Quick Jab' },
+  { name: 'Goon Shin', hp: 52, maxHp: 52, attackPower: 22, defense: 5, specialMove: 'Sneak Low Kick' },
+  { name: 'Scout Jin', hp: 55, maxHp: 55, attackPower: 24, defense: 6, specialMove: 'Flying Kick' },
+  { name: 'Scout Haru', hp: 58, maxHp: 58, attackPower: 25, defense: 6, specialMove: 'Double Hook' },
+  { name: 'Scout Kazuki', hp: 62, maxHp: 62, attackPower: 26, defense: 7, specialMove: 'Tackle Rush' },
+
+  // Wave 2: The Bleacher Enforcers (7-12)
+  { name: 'Enforcer Ryota', hp: 68, maxHp: 68, attackPower: 28, defense: 8, specialMove: 'Bleacher Slam' },
+  { name: 'Enforcer Yuto', hp: 72, maxHp: 72, attackPower: 30, defense: 8, specialMove: 'Elbow Crush' },
+  { name: 'Enforcer Renji', hp: 75, maxHp: 75, attackPower: 31, defense: 9, specialMove: 'Gut Punch' },
+  { name: 'Brawler Taro', hp: 78, maxHp: 78, attackPower: 32, defense: 10, specialMove: 'Headbutt' },
+  { name: 'Brawler Kenta', hp: 82, maxHp: 82, attackPower: 34, defense: 10, specialMove: 'Spinning Sweep' },
+  { name: 'Brawler Masao', hp: 86, maxHp: 86, attackPower: 35, defense: 11, specialMove: 'Ground Pound' },
+
+  // Wave 3: The Canteen Syndicate (13-18)
+  { name: 'Thug Goro', hp: 90, maxHp: 90, attackPower: 36, defense: 12, specialMove: 'Tray Strike' },
+  { name: 'Thug Hideo', hp: 94, maxHp: 94, attackPower: 38, defense: 12, specialMove: 'Chair Hurler' },
+  { name: 'Thug Nobu', hp: 98, maxHp: 98, attackPower: 40, defense: 13, specialMove: 'Haymaker' },
+  { name: 'Heavy Jiro', hp: 105, maxHp: 105, attackPower: 42, defense: 14, specialMove: 'Bear Hug' },
+  { name: 'Heavy Saburo', hp: 110, maxHp: 110, attackPower: 44, defense: 15, specialMove: 'Iron Stomp' },
+  { name: 'Heavy Shiro', hp: 115, maxHp: 115, attackPower: 45, defense: 15, specialMove: 'Avalanche Charge' },
+
+  // Wave 4: Takeshi’s Elite Lieutenants (19-24)
+  { name: 'Lt. Hiro (Speedster)', hp: 120, maxHp: 120, attackPower: 46, defense: 16, specialMove: 'Flash Counter' },
+  { name: 'Lt. Daiki (Reckless)', hp: 130, maxHp: 130, attackPower: 48, defense: 18, specialMove: 'Titan Breaker' },
+  { name: 'Lt. Kenji (Striker)', hp: 135, maxHp: 135, attackPower: 50, defense: 18, specialMove: 'Thunder Cross' },
+  { name: 'Lt. Ryu (Karate Blackbelt)', hp: 140, maxHp: 140, attackPower: 52, defense: 20, specialMove: 'Dragon Whirlwind' },
+  { name: 'Lt. Kage (Shadow Lurker)', hp: 145, maxHp: 145, attackPower: 54, defense: 20, specialMove: 'Smoke Mirage Strike' },
+  { name: 'Lt. Bando (The Sledge)', hp: 155, maxHp: 155, attackPower: 56, defense: 22, specialMove: 'Colossus Sledge' },
+
+  // Final Wave: Boss Takeshi and Right-Hand Man (25-26)
+  { name: 'Vice-Captain Toru', hp: 175, maxHp: 175, attackPower: 58, defense: 24, specialMove: 'Crimson Hurricane' },
+  { name: 'GANG LEADER TAKESHI', hp: 240, maxHp: 240, attackPower: 65, defense: 28, specialMove: 'Shadow Overdrive Rush' },
+];

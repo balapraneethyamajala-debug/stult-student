@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor;
+  }
+}
+
+.font-pixel {
+  font-family: 'Press Start 2P', monospace;
+}
+
+.font-vt {
+  font-family: 'VT323', monospace;
+}
+
+/* Retro CRT & Game Boy Advance Scanline Texture */
+.scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.3) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.04),
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 0, 255, 0.04)
+  );
+  background-size: 100% 4px, 6px 100%;
+}
+
+/* CSS Pixel-Art Shader & Authentic Retro Filter for Game Canvas */
+div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > canvas:nth-of-type(1) {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: contrast(1.12) brightness(1.05) saturate(1.22);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.85);
+  border-radius: 4px;
+}
+
+/* Pixel Art Badge Style for Location Header */
+div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) {
+  font-family: 'Press Start 2P', monospace;
+  text-shadow: 0 0 8px rgba(52, 211, 153, 0.9), 0 2px 0 rgba(0, 0, 0, 0.9);
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(110, 231, 183, 0.8);
+  transition: all 0.25s ease;
+}
+
+/* Battle Action Keyframes: Punch, Kick, Dodge, Pick Up & Throw */
+@keyframes punch-lunge {
+  0% { transform: translateX(0) scale(1); }
+  25% { transform: translateX(-15px) scale(0.95); }
+  60% { transform: translateX(110px) translateY(-10px) scale(1.15) rotate(4deg); }
+  85% { transform: translateX(95px) translateY(-6px) scale(1.1); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes kick-jump {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  30% { transform: translate(30px, -70px) rotate(-22deg) scale(1.2); }
+  60% { transform: translate(120px, -45px) rotate(15deg) scale(1.25); }
+  85% { transform: translate(80px, -15px) rotate(0deg) scale(1.05); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes dodge-roll {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  30% { transform: translate(-30px, -50px) rotate(-180deg) scale(0.85); opacity: 0.7; }
+  60% { transform: translate(-50px, -20px) rotate(-360deg) scale(0.9); opacity: 0.9; }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+}
+
+@keyframes pickup-lift {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(20px) scale(0.95); }
+  60% { transform: translateY(-30px) scale(1.1); }
+  100% { transform: translateY(-20px) scale(1.05); }
+}
+
+@keyframes projectile-spin-throw {
+  0% { transform: translate(0, 0) rotate(0deg) scale(0.8); opacity: 1; }
+  40% { transform: translate(180px, -120px) rotate(360deg) scale(1.2); opacity: 1; }
+  80% { transform: translate(360px, -40px) rotate(720deg) scale(1.1); opacity: 1; }
+  100% { transform: translate(440px, 10px) rotate(900deg) scale(0.9); opacity: 0.9; }
+}
+
+@keyframes enemy-counter {
+  0% { transform: translateX(0) scale(1); }
+  25% { transform: translateX(20px) scale(1.05); }
+  60% { transform: translateX(-120px) translateY(15px) scale(1.2) rotate(-6deg); }
+  85% { transform: translateX(-90px) scale(1.1); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes impact-tremor {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-8px, 6px); }
+  40% { transform: translate(8px, -6px); }
+  60% { transform: translate(-6px, -4px); }
+  80% { transform: translate(6px, 4px); }
+}
+
+@keyframes speed-lines-move {
+  0% { background-position: 0 0; }
+  100% { background-position: -200px 0; }
+}
+
+.anim-punch {
+  animation: punch-lunge 0.55s ease-out forwards;
+}
+
+.anim-kick {
+  animation: kick-jump 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.anim-dodge {
+  animation: dodge-roll 0.6s ease-out forwards;
+}
+
+.anim-pickup {
+  animation: pickup-lift 0.5s ease-in-out forwards;
+}
+
+@keyframes jump-slam {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-95px) scale(1.15) rotate(-5deg); filter: drop-shadow(0 40px 15px rgba(0,0,0,0.5)); }
+  60% { transform: translateY(-115px) scale(1.2) rotate(5deg); filter: drop-shadow(0 50px 20px rgba(0,0,0,0.4)); }
+  85% { transform: translateY(25px) scale(1.05, 0.9); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.anim-jump {
+  animation: jump-slam 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes throw-action {
+  0% { transform: translateX(0) rotate(0deg); }
+  30% { transform: translateX(-30px) rotate(-15deg) scale(1.05); }
+  65% { transform: translateX(50px) rotate(20deg) scale(1.1); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+.anim-throw {
+  animation: throw-action 0.55s ease-out forwards;
+}
+
+.anim-projectile-throw {
+  animation: projectile-spin-throw 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.anim-enemy-strike {
+  animation: enemy-counter 0.6s ease-out forwards;
+}
+
+.anim-shake {
+  animation: impact-tremor 0.35s ease-in-out;
+}
+
+/* Speed Lines Background */
+.speed-lines {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 2px,
+    transparent 2px,
+    transparent 16px
+  );
+  animation: speed-lines-move 0.2s linear infinite;
+}
